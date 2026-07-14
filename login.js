@@ -1,34 +1,65 @@
-const loginForm = document.getElementById("loginForm");
+const loginForm =
+  document.getElementById("loginForm");
 
-loginForm.addEventListener("submit", function(event) {
+loginForm.addEventListener("submit", function (event) {
 
   event.preventDefault();
 
-  const email = document.getElementById("loginEmail").value;
-  const password = document.getElementById("loginPassword").value;
+  const email =
+    document.getElementById("loginEmail").value.trim();
 
-  const storedUser = localStorage.getItem("user");
+  const password =
+    document.getElementById("loginPassword").value;
 
-  if (storedUser === null) {
+  const loginMessage =
+    document.getElementById("loginMessage");
 
-    document.getElementById("loginMessage").textContent =
-      "No registered user found";
+  const storedUser =
+    localStorage.getItem("user");
+
+
+  if (email === "" || password === "") {
+
+    loginMessage.textContent =
+      "Please enter your email and password";
+
+    loginMessage.className = "error-message";
 
     return;
   }
 
+
+  if (storedUser === null) {
+
+    loginMessage.textContent =
+      "No registered user found";
+
+    loginMessage.className = "error-message";
+
+    return;
+  }
+
+
   const user = JSON.parse(storedUser);
 
-  if (email === user.email && password === user.password) {
 
-    document.getElementById("loginMessage").textContent =
-      "Login successful";
+  if (
+    email === user.email &&
+    password === user.password
+  ) {
+
+    loginMessage.textContent =
+      "Login successful. Welcome " +
+      user.firstName;
+
+    loginMessage.className = "success-message";
 
   } else {
 
-    document.getElementById("loginMessage").textContent =
+    loginMessage.textContent =
       "Email or password is incorrect";
 
+    loginMessage.className = "error-message";
   }
 
 });
